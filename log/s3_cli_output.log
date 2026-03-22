@@ -1,0 +1,69 @@
+Obtaining JSON from switch...
+Done
+Control utility for runtime P4 table manipulation
+RuntimeCmd: Adding entry to exact match table add_v6_header_table
+match key:           EXACT-fa:16:3e:38:b4:4e
+action:              add_ipv6_header
+runtime data:        20:01:00:00:00:00:00:00:00:00:00:00:00:00:00:01	20:01:00:00:00:00:00:00:00:00:00:00:00:00:01:00
+Entry has been added with handle 0
+RuntimeCmd: Adding entry to exact match table add_v6_header_table
+match key:           EXACT-fa:16:3e:b6:76:12
+action:              add_ipv6_header
+runtime data:        20:01:00:00:00:00:00:00:00:00:00:00:00:00:00:01	20:01:00:00:00:00:00:00:00:00:00:00:00:00:01:00
+Entry has been added with handle 1
+RuntimeCmd: Adding entry to lpm match table ipv4_forward_table
+match key:           LPM-64:00:00:64/32
+action:              ipv4_forward
+runtime data:        00:01	fa:16:3e:b6:76:12	fa:16:3e:38:b4:4e
+Entry has been added with handle 0
+RuntimeCmd: Adding entry to lpm match table ipv4_forward_table
+match key:           LPM-64:00:00:04/32
+action:              ipv4_forward
+runtime data:        00:02	fa:16:3e:77:17:43	fa:16:3e:7e:c7:a7
+Entry has been added with handle 1
+RuntimeCmd: Adding entry to lpm match table ipv6_forward_table
+match key:           LPM-20:01:00:00:00:00:00:00:00:00:00:00:00:00:01:00/128
+action:              ipv6_forward
+runtime data:        00:01	fa:16:3e:b6:76:12	fa:16:3e:38:b4:4e
+Entry has been added with handle 0
+RuntimeCmd: Adding entry to lpm match table ipv6_forward_table
+match key:           LPM-20:01:00:00:00:00:00:00:00:00:00:00:00:00:00:01/128
+action:              ipv6_forward
+runtime data:        00:02	fa:16:3e:77:17:43	fa:16:3e:7e:c7:a7
+Entry has been added with handle 1
+RuntimeCmd: Adding entry to exact match table mpls_forward_table
+match key:           EXACT-00:00:64
+action:              mpls_forward
+runtime data:        00:01	fa:16:3e:b6:76:12	fa:16:3e:38:b4:4e	00:00:64
+Entry has been added with handle 0
+RuntimeCmd: Adding entry to exact match table mpls_forward_table
+match key:           EXACT-00:00:65
+action:              mpls_forward
+runtime data:        00:02	fa:16:3e:77:17:43	fa:16:3e:7e:c7:a7	00:00:65
+Entry has been added with handle 1
+RuntimeCmd: Adding entry to lpm match table geonet_forward_table
+match key:           LPM-00:00:00:00:00:01/48
+action:              geonet_forward
+runtime data:        00:01	fa:16:3e:b6:76:12	fa:16:3e:38:b4:4e	00:00:00:00:00:01
+Entry has been added with handle 0
+RuntimeCmd: Adding entry to lpm match table geonet_forward_table
+match key:           LPM-00:00:00:00:00:02/48
+action:              geonet_forward
+runtime data:        00:02	fa:16:3e:77:17:43	fa:16:3e:7e:c7:a7	00:00:00:00:00:02
+Entry has been added with handle 1
+RuntimeCmd: Adding entry to exact match table scion_forward_table
+match key:           EXACT-00:00:00:00:00:00:00:01
+action:              scion_forward
+runtime data:        00:01	fa:16:3e:b6:76:12	fa:16:3e:38:b4:4e
+Entry has been added with handle 0
+RuntimeCmd: Adding entry to exact match table scion_forward_table
+match key:           EXACT-00:00:00:00:00:00:00:02
+action:              scion_forward
+runtime data:        00:02	fa:16:3e:77:17:43	fa:16:3e:7e:c7:a7
+Entry has been added with handle 1
+RuntimeCmd: Adding entry to exact match table int_operation_table
+match key:           EXACT-fa:16:3e:38:b4:4e
+action:              int_update
+runtime data:        00:00:00:03
+Entry has been added with handle 0
+RuntimeCmd: 

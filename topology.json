@@ -1,0 +1,1 @@
+{"directed": false, "multigraph": false, "graph": {}, "nodes": [{"cli_input": "s3-commands.txt", "cls": null, "isP4Switch": true, "isSwitch": true, "p4_src": "new_topo.p4", "device_id": 1, "pcap_dump": true, "pcap_dir": "./pcap", "log_enabled": true, "log_dir": "./log", "thrift_port": 9090, "json_path": "/home/p4/new_topo/new_topo.json", "id": "s3"}], "links": []}

@@ -1,0 +1,46 @@
+#模态改变规则 根据设定好的目的mac进行exact匹配,除mpls只有一个参数，其他第一个参数为目的，第二个为源,注意，类似的change表项只能存在一个
+
+
+#s3转变为v6
+table_add add_v6_header_table add_ipv6_header 0xfa163e38b44e => 0x20010000000000000000000000000001 0x20010000000000000000000000000100
+table_add add_v6_header_table add_ipv6_header 0xfa163eb67612 => 0x20010000000000000000000000000001 0x20010000000000000000000000000100
+
+ #转换回v4
+# table_add add_v4_header_table add_ipv4_header 0xfa163e050355 =>
+# table_add add_v4_header_table add_ipv4_header 0xfa163e3db1bc =>
+
+#s3转变为mpls
+#table_add add_mpls_header_table add_mpls_header 0xfa163e886f30 => 101
+#table_add add_mpls_header_table add_mpls_header 0xfa163e1ee383 => 101
+
+#s3转变为geo
+#table_add add_geo_header_table add_geonet_header 0xfa163e886f30 => 0x000000000002 0x000000000001
+#table_add add_geo_header_table add_geonet_header 0xfa163e1ee383 => 0x000000000002 0x000000000001
+
+#s3转变为scion
+#table_add add_scion_header_table add_scion_fixed_headers 0xfa163e886f30 => 2 1
+#table_add add_scion_header_table add_scion_fixed_headers 0xfa163e1ee383 => 2 1
+
+
+
+# IPv4 转发规则
+table_add ipv4_forward_table ipv4_forward 100.0.0.100/32 => 1 fa:16:3e:b6:76:12 fa:16:3e:38:b4:4e
+table_add ipv4_forward_table ipv4_forward 100.0.0.4/32 => 2 fa:16:3e:77:17:43 fa:16:3e:7e:c7:a7
+
+# IPv6 转发规则
+table_add ipv6_forward_table ipv6_forward 2001::100/128 => 1 fa:16:3e:b6:76:12 fa:16:3e:38:b4:4e
+table_add ipv6_forward_table ipv6_forward 2001::1/128 => 2 fa:16:3e:77:17:43 fa:16:3e:7e:c7:a7
+
+# MPLS 转发规则
+table_add mpls_forward_table mpls_forward 100 => 1 fa:16:3e:b6:76:12 fa:16:3e:38:b4:4e 100
+table_add mpls_forward_table mpls_forward 101 => 2 fa:16:3e:77:17:43 fa:16:3e:7e:c7:a7 101
+
+# Geonetworking 转发规则 
+table_add geonet_forward_table geonet_forward 0x000000000001/48 => 1 fa:16:3e:b6:76:12 fa:16:3e:38:b4:4e 0x000000000001
+table_add geonet_forward_table geonet_forward 0x000000000002/48 => 2 fa:16:3e:77:17:43 fa:16:3e:7e:c7:a7 0x000000000002
+
+# SCION 转发规则
+table_add scion_forward_table scion_forward 1 => 1 fa:16:3e:b6:76:12 fa:16:3e:38:b4:4e
+table_add scion_forward_table scion_forward 2 => 2 fa:16:3e:77:17:43 fa:16:3e:7e:c7:a7
+
+table_add int_operation_table int_update fa:16:3e:38:b4:4e => 3
